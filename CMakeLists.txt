@@ -16,6 +16,9 @@ include_directories(.)
 
 add_executable(llm-audio
         src/main.h
-        src/main.cpp)
+        src/main.cpp
+        src/llm_prompter.cpp
+        src/llm_prompter.hpp
+        src/llm_util.h)
 
 target_link_libraries(llm-audio PRIVATE llama)
