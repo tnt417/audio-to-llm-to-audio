@@ -46,9 +46,17 @@ void LlmPrompter::init_samplers() {
 }
 
 void LlmPrompter::generate(const std::string &prompt, std::function<void(const std::string &)> callback) {
+    std::string full_prompt = "";
+
+    if (n_past == 0 && !system_message.empty()) {
+        full_prompt += "<|turn>system\n" + system_message + "<turn|>\n";
+    }
+
+    full_prompt += prompt;
+
     // 1. Tokenize (Ensure we add the BOS token if it's a new conversation)
-    std::vector<llama_token> tokens(prompt.size() + 8);
-    int n_tokens = llama_tokenize(vocab, prompt.c_str(), prompt.size(), tokens.data(), tokens.size(), n_past == 0,
+    std::vector<llama_token> tokens(full_prompt.size() + 8);
+    int n_tokens = llama_tokenize(vocab, full_prompt.c_str(), full_prompt.size(), tokens.data(), tokens.size(), n_past == 0,
                                   true);
     if (n_tokens <= 0) return;
     tokens.resize(n_tokens);

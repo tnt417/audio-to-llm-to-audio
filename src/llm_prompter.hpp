@@ -33,7 +33,12 @@ private:
     llama_context* ctx = nullptr;
     const llama_vocab* vocab = nullptr;
     llama_token id_eot = -1;
+    std::string system_message;
 
+public:
+    void set_system_message(const std::string &m) { system_message = m; }
+
+private:
     int32_t n_past = 0; // Tracks position in KV cache
 
     void init_samplers();
