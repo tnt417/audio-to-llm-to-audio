@@ -3,16 +3,17 @@
 //
 
 #include "main.h"
-#include "tts-test.h"
+#include "tts-test.hpp"
 #include <iostream>
 #include <vector>
 #include "llm_prompter.hpp"
 
 int main() {
+
+    // get_text();
+
     PrompterConfig config;
     config.model_path = "./gemma-4-E4B-it-Q4_0.gguf";
-
-    std::string response;
 
     try {
         LlmPrompter prompter(config);
@@ -23,6 +24,8 @@ int main() {
         std::string prompt;
 
         while (true) {
+            std::string response;
+
             std::cout << "\n\nUser: ";
 
             if (!std::getline(std::cin, prompt) || prompt == "exit") break;
@@ -37,15 +40,14 @@ int main() {
                 std::cout << token << std::flush;
             });
 
-            // TODO: Temporarily break after one response
-            break;
+            std::thread t(text_to_speech, response);
+
+            t.detach();
         }
     } catch (const std::exception &e) {
         std::cerr << "Fatal Error: " << e.what() << std::endl;
         return 1;
     }
-
-    text_to_speech(response);
 
     return 0;
 }

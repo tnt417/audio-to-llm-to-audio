@@ -2,7 +2,7 @@
 #include "vector"
 #include <iostream>
 
-#include "llm_util.h"
+#include "llm_util.hpp"
 
 LlmPrompter::LlmPrompter(const PrompterConfig &cfg) : config(cfg) {
     llama_log_set(llama_log_callback, nullptr);
